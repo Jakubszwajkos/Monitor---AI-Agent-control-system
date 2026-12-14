@@ -41,7 +41,9 @@ This page describes how our environment is built and secured. It covers the prin
 
 ## Access to Monitor
 
-- The CRM login, plus a **second Monitor password** (scrypt hash, 5 attempts per 15 min, unlock expires after 12 h or when idle, "lock everywhere", access log).
+- **Sign-in with Microsoft (OAuth 2.0 / OpenID Connect, Entra ID SSO)**: the CRM login uses the company Microsoft tenant, and **Microsoft enforces MFA**. An account is matched by its permanent Entra object ID (not by e-mail), against an allow-list. Other accounts, including ones from our own tenant, are refused. Error messages show only an internal code, never text from outside.
+- **The password login is for emergencies only.** It works only from the server and office networks (for scripts, and in case Microsoft is down). A password session opened from anywhere else is killed on its first request.
+- On top of that, a **second Monitor password** (scrypt hash, 5 attempts per 15 min, unlock expires after 12 h or when idle, "lock everywhere", access log).
 - The executor talks to the backend over an **internal API with a shared secret**, which the browser can't reach.
 - **Approval cards** for every change. Critical actions always ask, whatever the mode: deleting data or containers, force push, changes to Monitor itself, and sites outside the known list.
 
@@ -83,6 +85,8 @@ Ta strona opisuje zasady, a nie konkretne dane: nie ma tu nazw serwerów, adres�
 - **Lokalny model** (Qwen na naszym sprzęcie) może przejąć rutynową pracę bez kosztów i trzyma te dane u nas.
 
 ## Dostęp do Monitora
-- Logowanie do CRM oraz **drugie hasło Monitora** (skrót scrypt, 5 prób na 15 min, odblokowanie wygasa po 12 h lub po bezczynności, „zablokuj wszędzie”, dziennik wejść).
+- **Logowanie przez Microsoft (OAuth 2.0 / OpenID Connect, SSO Entra ID)**: do CRM logujemy się kontem firmowego tenanta Microsoft, a **MFA wymusza Microsoft**. Konto dopasowujemy po stałym identyfikatorze obiektu w Entra (nie po e-mailu) do listy dozwolonych. Inne konta, także z naszego tenanta, dostają odmowę. Komunikaty błędów pokazują tylko wewnętrzny kod, nigdy tekst z zewnątrz.
+- **Hasło zostaje wyłącznie awaryjnie.** Działa tylko z sieci serwera i biura (dla skryptów i na wypadek awarii Microsoftu). Sesja otwarta hasłem z innej sieci jest kasowana przy pierwszym żądaniu.
+- Do tego **drugie hasło Monitora** (skrót scrypt, 5 prób na 15 min, odblokowanie wygasa po 12 h lub po bezczynności, „zablokuj wszędzie”, dziennik wejść).
 - Wykonawca łączy się z backendem przez **wewnętrzne API ze wspólnym sekretem**, do którego przeglądarka nie ma dostępu.
 - **Karta zgody przy każdej zmianie.** Operacje krytyczne pytają zawsze, niezależnie od trybu: usuwanie danych lub kontenerów, force push, zmiany samego Monitora i strony spoza znanej listy.
