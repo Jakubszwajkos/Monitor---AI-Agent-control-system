@@ -1,0 +1,128 @@
+{
+ "nodes": [
+  {
+   "id": "k1",
+   "type": "text",
+   "text": "**1. Zgłoszenie**\nużytkownik klienta klika „Zgłoś problem” w systemie zamówień",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 200,
+   "color": "1"
+  },
+  {
+   "id": "k2",
+   "type": "text",
+   "text": "**2. Wsparcie** (agent)\nautomatycznie: czyta logi i kod (tylko odczyt), stawia diagnozę, pisze szkic odpowiedzi",
+   "x": 420,
+   "y": 0,
+   "width": 380,
+   "height": 200,
+   "color": "3"
+  },
+  {
+   "id": "k3",
+   "type": "text",
+   "text": "**3. Zlecenie**\nWsparcie → agent *System zamówień*: poprawka na osobnej gałęzi",
+   "x": 840,
+   "y": 0,
+   "width": 380,
+   "height": 200,
+   "color": "3"
+  },
+  {
+   "id": "k4",
+   "type": "text",
+   "text": "**4. Karta zgody** 🔐\n„Utworzy gałąź i przebuduje KOPIĘ TESTOWĄ” · ryzyko: średnie\nJakub/Patryk: Zatwierdź / Odrzuć",
+   "x": 1260,
+   "y": 0,
+   "width": 380,
+   "height": 200,
+   "color": "6"
+  },
+  {
+   "id": "k5",
+   "type": "text",
+   "text": "**5. Test na kopii**\nQA: funkcje → logika → wygląd, raport z oceną",
+   "x": 0,
+   "y": 320,
+   "width": 380,
+   "height": 200,
+   "color": "4"
+  },
+  {
+   "id": "k6",
+   "type": "text",
+   "text": "**6. Quest dla człowieka**\n„Przekaż agentowi” = wdrożenie (znów karta zgody, ryzyko wysokie)",
+   "x": 420,
+   "y": 320,
+   "width": 380,
+   "height": 200,
+   "color": "2"
+  },
+  {
+   "id": "k7",
+   "type": "text",
+   "text": "**7. Wdrożenie + canary**\nobserwacja strony 10 min po wdrożeniu; odpowiedź wraca do zgłoszenia",
+   "x": 840,
+   "y": 320,
+   "width": 380,
+   "height": 200,
+   "color": "4"
+  },
+  {
+   "id": "uwaga",
+   "type": "text",
+   "text": "Tryby zgód: **Pytaj** (domyślny) · **Auto** (niskie i średnie ryzyko) · **Auto: wszystko**. Krytyczne (usuwanie danych, force push, zmiany samego Monitora) pytają zawsze.",
+   "x": 0,
+   "y": 680,
+   "width": 1600,
+   "height": 120,
+   "color": "5"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "k1",
+   "toNode": "k2",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "k2",
+   "toNode": "k3",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "k3",
+   "toNode": "k4",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "fromNode": "k4",
+   "toNode": "k5",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "k5",
+   "toNode": "k6",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "e5",
+   "fromNode": "k6",
+   "toNode": "k7",
+   "fromSide": "right",
+   "toSide": "left"
+  }
+ ]
+}

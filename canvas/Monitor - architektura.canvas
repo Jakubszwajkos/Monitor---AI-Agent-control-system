@@ -1,0 +1,509 @@
+{
+ "nodes": [
+  {
+   "id": "ludzie",
+   "type": "text",
+   "text": "## 👤 Ludzie / People\nJakub i Patryk\nprzeglądarka, aplikacja PWA, telefon",
+   "x": 0,
+   "y": 0,
+   "width": 420,
+   "height": 150,
+   "color": "6"
+  },
+  {
+   "id": "g-ui",
+   "type": "group",
+   "label": "Monitor UI (zakładka CRM + PWA)",
+   "x": -280,
+   "y": 230,
+   "width": 980,
+   "height": 330,
+   "color": "6"
+  },
+  {
+   "id": "ui-mapa",
+   "type": "text",
+   "text": "**Mapa agentów**\nSVG graf: centrum, działy, klienci, systemy, grupy kontroli",
+   "x": -260,
+   "y": 260,
+   "width": 300,
+   "height": 130
+  },
+  {
+   "id": "ui-czat",
+   "type": "text",
+   "text": "**Czat z agentem**\nrozmowy, narzędzia, mapa czatu, notatki, załączniki",
+   "x": 60,
+   "y": 260,
+   "width": 300,
+   "height": 130
+  },
+  {
+   "id": "ui-zgody",
+   "type": "text",
+   "text": "**Karty zgody**\nco zrobi (opis agenta) + ryzyko (Monitor) → Zatwierdź / Odrzuć",
+   "x": 380,
+   "y": 260,
+   "width": 300,
+   "height": 130
+  },
+  {
+   "id": "ui-reszta",
+   "type": "text",
+   "text": "Pulpit · Zadania · **Questy** · Powiadomienia i brief · Terminal · Ustawienia (konta Claude, modele i moc, hasło Monitora)",
+   "x": -260,
+   "y": 410,
+   "width": 940,
+   "height": 120
+  },
+  {
+   "id": "g-api",
+   "type": "group",
+   "label": "Backend: Flask (CRM) + MySQL",
+   "x": -280,
+   "y": 640,
+   "width": 980,
+   "height": 300,
+   "color": "5"
+  },
+  {
+   "id": "api-www",
+   "type": "text",
+   "text": "**/api/mag/*** - API przeglądarki\nhasło Monitora (scrypt, limit prób, wygasanie)",
+   "x": -260,
+   "y": 670,
+   "width": 440,
+   "height": 120
+  },
+  {
+   "id": "api-int",
+   "type": "text",
+   "text": "**/internal/mag/*** - API wykonawcy\nsekret współdzielony, zlecenia między agentami",
+   "x": 220,
+   "y": 670,
+   "width": 460,
+   "height": 120
+  },
+  {
+   "id": "db",
+   "type": "text",
+   "text": "**MySQL** tabele `mag_*`: zadania, wpisy, zgody, questy, elementy (kontrole), konta, powiadomienia, meta",
+   "x": -260,
+   "y": 810,
+   "width": 940,
+   "height": 110
+  },
+  {
+   "id": "g-wyk",
+   "type": "group",
+   "label": "Wykonawca (usługa systemd na serwerze)",
+   "x": -280,
+   "y": 1030,
+   "width": 980,
+   "height": 360,
+   "color": "4"
+  },
+  {
+   "id": "w-kol",
+   "type": "text",
+   "text": "**kolektory.py**\nkontrole co minutę BEZ AI: serwery, kontenery, usługi, cron, strony, SSL, VPS klientów przez SSH",
+   "x": -260,
+   "y": 1060,
+   "width": 300,
+   "height": 150
+  },
+  {
+   "id": "w-wyk",
+   "type": "text",
+   "text": "**wykonawca.py**\nClaude Agent SDK, do 4 rozmów naraz, wznawianie sesji, skille per agent, MCP",
+   "x": 60,
+   "y": 1060,
+   "width": 300,
+   "height": 150
+  },
+  {
+   "id": "w-zg",
+   "type": "text",
+   "text": "**zgody.py**\nodczyt = bez pytania · zmiana = karta zgody · zakaz = sekrety, env",
+   "x": 380,
+   "y": 1060,
+   "width": 300,
+   "height": 150
+  },
+  {
+   "id": "w-konta",
+   "type": "text",
+   "text": "**konta.py**\n3 konta Claude; limit na jednym → ta sama rozmowa wznawia się na następnym",
+   "x": -260,
+   "y": 1230,
+   "width": 460,
+   "height": 130
+  },
+  {
+   "id": "w-modele",
+   "type": "text",
+   "text": "**Modele**\nHaiku · Sonnet · Opus (moc: niska…maksymalna) · lokalny Qwen (llama-server)",
+   "x": 220,
+   "y": 1230,
+   "width": 460,
+   "height": 130
+  },
+  {
+   "id": "g-siec",
+   "type": "group",
+   "label": "Sieć agentów / Agent network",
+   "x": 820,
+   "y": 230,
+   "width": 1100,
+   "height": 1160,
+   "color": "3"
+  },
+  {
+   "id": "a-glowny",
+   "type": "text",
+   "text": "## 🤖 Agent (centrum)\nwidzi wszystko, zleca pracę innym agentom",
+   "x": 1150,
+   "y": 260,
+   "width": 440,
+   "height": 120,
+   "color": "3"
+  },
+  {
+   "id": "a-serwery",
+   "type": "text",
+   "text": "**Serwery**\nadmin, kopie, logi, bezpieczeństwo\n└ Security (audyty OWASP)",
+   "x": 840,
+   "y": 420,
+   "width": 340,
+   "height": 140
+  },
+  {
+   "id": "a-wsparcie",
+   "type": "text",
+   "text": "**Wsparcie**\nzgłoszenia ze wszystkich systemów klientów → diagnoza, szkic odpowiedzi",
+   "x": 1200,
+   "y": 420,
+   "width": 340,
+   "height": 140
+  },
+  {
+   "id": "a-sprzedaz",
+   "type": "text",
+   "text": "**Sprzedaż**\nleady, SMS, spotkania Teams\n└ Po spotkaniu (Fireflies → mail, formularz)",
+   "x": 1560,
+   "y": 420,
+   "width": 340,
+   "height": 140
+  },
+  {
+   "id": "a-marketing",
+   "type": "text",
+   "text": "**Social media**\nbrief dnia, reklamy, salda\n├ Tworzenie rolek (studio)\n└ Analityk",
+   "x": 840,
+   "y": 590,
+   "width": 340,
+   "height": 160
+  },
+  {
+   "id": "a-dema",
+   "type": "text",
+   "text": "**Dema**\n├ Flotomierz ├ Zarządca\n├ Brygada └ WebCRM\nskille: qa, przegląd UI, canary",
+   "x": 1200,
+   "y": 590,
+   "width": 340,
+   "height": 160
+  },
+  {
+   "id": "a-qa",
+   "type": "text",
+   "text": "**QA (szef)**\n1 funkcje → 2 logika → 3 wygląd\njeden raport z oceną",
+   "x": 1560,
+   "y": 590,
+   "width": 340,
+   "height": 160
+  },
+  {
+   "id": "a-rozwoj",
+   "type": "text",
+   "text": "**Rozwój**\nDesigner (Mobbin MCP)\nMicrosoft 365 (Azure CLI, Graph)",
+   "x": 840,
+   "y": 780,
+   "width": 340,
+   "height": 130
+  },
+  {
+   "id": "a-klient1",
+   "type": "text",
+   "text": "**Klient A** (hurt)\n├ System zamówień\n├ Most ERP\n└ Środowisko testowe",
+   "x": 1200,
+   "y": 780,
+   "width": 340,
+   "height": 170
+  },
+  {
+   "id": "a-klient2",
+   "type": "text",
+   "text": "**Klient B** (zarządca)\n├ Aplikacja web\n└ Aplikacja mobilna iOS/Android",
+   "x": 1560,
+   "y": 780,
+   "width": 340,
+   "height": 170
+  },
+  {
+   "id": "a-zespol",
+   "type": "text",
+   "text": "**Zespół kont**: Prowadzący + Wykonawca + Kontrola - ta sama rola agenta na różnych kontach Claude, piszą do siebie wprost (`napisz_do`), prowadzący dostaje kopię, bezpiecznik 150 wiadomości",
+   "x": 840,
+   "y": 980,
+   "width": 1060,
+   "height": 130
+  },
+  {
+   "id": "a-quest",
+   "type": "text",
+   "text": "**Questy**: agenci wystawiają zadania LUDZIOM (\"oddzwoń do leada\", \"opublikuj 2 rolki\"), z priorytetem, terminem, postępem; odrzucony quest blokuje powtórkę na 14 dni",
+   "x": 840,
+   "y": 1130,
+   "width": 1060,
+   "height": 120
+  },
+  {
+   "id": "a-zlec",
+   "type": "text",
+   "text": "Zlecenia między agentami: `zlec` / `zakoncz_zlecenie`, łańcuch rozmów widoczny na mapie (przerywane linie)",
+   "x": 840,
+   "y": 1270,
+   "width": 1060,
+   "height": 100
+  },
+  {
+   "id": "g-int",
+   "type": "group",
+   "label": "Integracje / Integrations (API)",
+   "x": 2000,
+   "y": 230,
+   "width": 760,
+   "height": 1160,
+   "color": "2"
+  },
+  {
+   "id": "i0",
+   "type": "text",
+   "text": "**Anthropic Claude Agent SDK**\nagenci, narzędzia, skille, sesje",
+   "x": 2020,
+   "y": 260,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i1",
+   "type": "text",
+   "text": "**Meta Graph API**\nFB i IG: posty, rolki, komentarze, reklamy, saldo",
+   "x": 2390,
+   "y": 260,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i2",
+   "type": "text",
+   "text": "**Google Ads API**\nkampanie, budżet konta",
+   "x": 2020,
+   "y": 420,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i3",
+   "type": "text",
+   "text": "**Microsoft Graph / Azure CLI**\npoczta info@, kalendarze, Teams, Entra ID, M365",
+   "x": 2390,
+   "y": 420,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i4",
+   "type": "text",
+   "text": "**Fireflies.ai**\nwebhook + transkrypcje spotkań",
+   "x": 2020,
+   "y": 580,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i5",
+   "type": "text",
+   "text": "**Microsoft Clarity**\nnagrania wizyt, wściekłe kliknięcia",
+   "x": 2390,
+   "y": 580,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i6",
+   "type": "text",
+   "text": "**SMSAPI**\nSMS o leadach i zgłoszeniach",
+   "x": 2020,
+   "y": 740,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i7",
+   "type": "text",
+   "text": "**ElevenLabs**\nlektor (klon głosu), muzyka, agent telefoniczny",
+   "x": 2390,
+   "y": 740,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i8",
+   "type": "text",
+   "text": "**TikTok**\nszkice rolek",
+   "x": 2020,
+   "y": 900,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i9",
+   "type": "text",
+   "text": "**GitHub / CurseForge**\nrepozytoria, wydania",
+   "x": 2390,
+   "y": 900,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i10",
+   "type": "text",
+   "text": "**Mobbin (MCP)**\nwzorce UI",
+   "x": 2020,
+   "y": 1060,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i11",
+   "type": "text",
+   "text": "**SSH**\nserwery klientów, Raspberry Pi",
+   "x": 2390,
+   "y": 1060,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i12",
+   "type": "text",
+   "text": "**ERP przez most**\nzamówienia → program magazynowy klienta",
+   "x": 2020,
+   "y": 1220,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "i13",
+   "type": "text",
+   "text": "**Down-alert**\nzewnętrzny monitoring dostępności",
+   "x": 2390,
+   "y": 1220,
+   "width": 350,
+   "height": 140
+  },
+  {
+   "id": "serwery",
+   "type": "text",
+   "text": "## 🖥️ Infrastruktura\nserwer główny (Docker: CRM, dema, bazy) · VPS klientów · Raspberry Pi z landingami · serwer AI z lokalnym modelem",
+   "x": -280,
+   "y": 1470,
+   "width": 980,
+   "height": 150,
+   "color": "1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "ludzie",
+   "toNode": "ui-czat",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "zadania, decyzje"
+  },
+  {
+   "id": "e1",
+   "fromNode": "g-ui",
+   "toNode": "api-www",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "REST + polling"
+  },
+  {
+   "id": "e2",
+   "fromNode": "api-int",
+   "toNode": "w-wyk",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "zadania ↔ wyniki",
+   "fromEnd": "arrow"
+  },
+  {
+   "id": "e3",
+   "fromNode": "w-kol",
+   "toNode": "api-int",
+   "fromSide": "top",
+   "toSide": "bottom",
+   "label": "elementy (stan)"
+  },
+  {
+   "id": "e4",
+   "fromNode": "a-glowny",
+   "toNode": "a-serwery",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "zleca"
+  },
+  {
+   "id": "e5",
+   "fromNode": "a-glowny",
+   "toNode": "a-wsparcie",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "zleca"
+  },
+  {
+   "id": "e6",
+   "fromNode": "a-glowny",
+   "toNode": "a-sprzedaz",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "zleca"
+  },
+  {
+   "id": "e7",
+   "fromNode": "w-wyk",
+   "toNode": "g-siec",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "uruchamia agentów"
+  },
+  {
+   "id": "e8",
+   "fromNode": "g-siec",
+   "toNode": "g-int",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "narzędzia i zbiory danych"
+  },
+  {
+   "id": "e9",
+   "fromNode": "g-wyk",
+   "toNode": "serwery",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "kontrole + polecenia (po zgodzie)"
+  }
+ ]
+}
