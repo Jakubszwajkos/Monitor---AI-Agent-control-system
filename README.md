@@ -40,25 +40,15 @@ Monitor is the control room we use at **Code-Made** to run a network of AI agent
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  U[Jakub & Patryk<br/>browser · PWA · phone] --> UI[Monitor UI<br/>map · chat · approvals · quests]
-  UI -->|/api/mag| API[Flask backend<br/>+ MySQL mag_* tables]
-  API <-->|/internal/mag| EX[Executor service<br/>systemd]
-  EX --> COL[collectors<br/>checks every minute, no AI]
-  EX --> SDK[Claude Agent SDK<br/>up to 4 conversations]
-  EX --> PERM[permission rules<br/>read · change · forbidden]
-  SDK --> NET[Agent network<br/>Servers · Support · Sales · Social · Demos · QA · Clients]
-  NET --> INT[Integrations<br/>Meta · Google Ads · MS Graph · Fireflies · Clarity · SMS · ElevenLabs · SSH]
-  COL --> INF[Servers · client VPSs · Raspberry Pi]
-```
+![Architecture](diagrams/architektura-en.png)
 
-The [`canvas/`](canvas/) folder holds the full diagrams for **Obsidian** (JSON Canvas):
+Editable versions of both diagrams for **Obsidian** (JSON Canvas) are in [`canvas/`](canvas/).
 
-- `Monitor - architektura.canvas` covers the UI, backend, executor, agent network, integrations and infrastructure.
-- `Przepływ zgłoszenia - przykład.canvas` follows a client ticket from report to diagnosis, approval, test, deployment and canary.
+## Ticket flow (example)
 
-Open the folder as a vault in Obsidian, or drag a `.canvas` file into it.
+How a client's bug report becomes a tested, approved fix. Agents do the work, a human makes every decision.
+
+![Ticket flow](diagrams/przeplyw-zgloszenia-en.png)
 
 **Stack:** Python (Flask), MySQL, vanilla JS + SVG, Claude Agent SDK, systemd, Docker, nginx and Playwright (tests and recordings).
 

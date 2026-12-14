@@ -40,25 +40,15 @@ Monitor to centrum dowodzenia, z którego w **Code-Made** prowadzimy sieć agent
 
 ## Architektura
 
-```mermaid
-flowchart LR
-  U[Jakub i Patryk<br/>przeglądarka · PWA · telefon] --> UI[Monitor<br/>mapa · czat · zgody · questy]
-  UI -->|/api/mag| API[Backend Flask<br/>+ MySQL, tabele mag_*]
-  API <-->|/internal/mag| EX[Wykonawca<br/>usługa systemd]
-  EX --> COL[kolektory<br/>kontrole co minutę, bez AI]
-  EX --> SDK[Claude Agent SDK<br/>do 4 rozmów naraz]
-  EX --> PERM[zasady zgód<br/>odczyt · zmiana · zakaz]
-  SDK --> NET[Sieć agentów<br/>Serwery · Wsparcie · Sprzedaż · Social · Dema · QA · Klienci]
-  NET --> INT[Integracje<br/>Meta · Google Ads · MS Graph · Fireflies · Clarity · SMS · ElevenLabs · SSH]
-  COL --> INF[Serwery · VPS klientów · Raspberry Pi]
-```
+![Architektura](diagrams/architektura-pl.png)
 
-W folderze [`canvas/`](canvas/) są pełne schematy dla **Obsidiana** (JSON Canvas):
+Edytowalne wersje obu schematów dla **Obsidiana** (JSON Canvas) są w folderze [`canvas/`](canvas/).
 
-- `Monitor - architektura.canvas` pokazuje UI, backend, wykonawcę, sieć agentów, integracje i infrastrukturę.
-- `Przepływ zgłoszenia - przykład.canvas` prowadzi zgłoszenie klienta od zgłoszenia przez diagnozę, zgodę, test i wdrożenie po canary.
+## Przepływ zgłoszenia (przykład)
 
-Otwórz folder jako vault w Obsidianie albo przeciągnij do niego plik `.canvas`.
+Jak zgłoszenie błędu od klienta zamienia się w sprawdzoną i zatwierdzoną poprawkę. Agenci wykonują pracę, a każdą decyzję podejmuje człowiek.
+
+![Przepływ zgłoszenia](diagrams/przeplyw-zgloszenia-pl.png)
 
 **Technologie:** Python (Flask), MySQL, czysty JS + SVG, Claude Agent SDK, systemd, Docker, nginx i Playwright (testy i nagrania).
 
